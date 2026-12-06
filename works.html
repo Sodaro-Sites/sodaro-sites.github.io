@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/bricolage-grotesque.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v=5">
-<link rel="stylesheet" href="assets/css/works.css?v=1">
+<link rel="stylesheet" href="assets/css/works.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -49,6 +49,7 @@
 <main id="main" class="works">
 
 <section class="wk-hero" aria-labelledby="wk-h">
+  <div class="wk-aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <canvas aria-hidden="true"></canvas>
   <div class="wrap">
     <h1 id="wk-h">The Works.</h1>
@@ -70,8 +71,8 @@
       <article class="wk wide">
         <div class="wk-stage flush">
           <div class="ba" style="--p:50%">
-            <div class="ba-layer ba-after"></div>
-            <div class="ba-layer ba-before"></div>
+            <div class="ba-layer ba-after"><picture><source srcset="assets/img/ba-after.webp" type="image/webp"><img src="assets/img/ba-after.jpg" width="1200" height="871" loading="lazy" alt="After: the same porch enclosed with new white siding and sliding windows"></picture></div>
+            <div class="ba-layer ba-before"><picture><source srcset="assets/img/ba-before.webp" type="image/webp"><img src="assets/img/ba-before.jpg" width="1200" height="871" loading="lazy" alt="Before: an open porch with railings and plastic tarps"></picture></div>
             <span class="ba-lab l">Before</span><span class="ba-lab r">After</span>
             <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
             <div class="ba-handle" aria-hidden="true"><span></span></div>
@@ -80,7 +81,7 @@
         <div class="wk-info">
           <span class="wk-num">01</span>
           <h3>Before and after slider</h3>
-          <p>Drag across your real job photos. Best for power washing, renovation, landscaping, detailing and cleaning.</p>
+          <p>A real job: a porch enclosed by RENOV8ERS. Drag across your own photos the same way. Best for renovation, power washing, landscaping, detailing and cleaning.</p>
         </div>
       </article>
 
@@ -251,6 +252,50 @@
         </div>
       </article>
 
+
+      <article class="wk">
+        <div class="wk-stage">
+          <div class="snd">
+            <button type="button" class="snd-tog" aria-pressed="false"><span class="snd-ico" aria-hidden="true"></span><span class="snd-lab">Sound is off</span></button>
+            <div class="snd-pads" aria-label="Tap pads">
+              <button type="button" data-n="0">Tap</button><button type="button" data-n="1">Book</button><button type="button" data-n="2">Pay</button><button type="button" data-n="3">Done</button>
+            </div>
+            <p class="snd-note">Turn it on, then tap these or anything else on this page.</p>
+          </div>
+        </div>
+        <div class="wk-info">
+          <span class="wk-num">12</span>
+          <h3>Sound on tap</h3>
+          <p>Soft clicks and chimes that make buttons feel real. Off until the visitor turns it on, so nobody gets blasted.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sc3" aria-labelledby="sc3-h">
+  <div class="sc3-track">
+    <div class="sc3-stick">
+      <div class="wrap sc3-grid">
+        <div class="sc3-copy">
+          <span class="wk-num">13</span>
+          <h2 id="sc3-h">Scroll to build it.</h2>
+          <p>A 3D model that builds itself and turns as you scroll. Your product, your shop or your work, put together right on the page.</p>
+          <ol class="sc3-steps" aria-hidden="true"><li>Foundation</li><li>Walls</li><li>Windows</li><li>Roof</li><li>Done</li></ol>
+        </div>
+        <div class="sc3-scene" aria-hidden="true">
+          <div class="h3d">
+            <div class="h3-base"></div>
+            <div class="h3-w h3-front"><i class="h3-door"></i><i class="h3-win a"></i><i class="h3-win b"></i></div>
+            <div class="h3-w h3-back"><i class="h3-win a"></i><i class="h3-win b"></i></div>
+            <div class="h3-w h3-left"><i class="h3-gable"></i><i class="h3-win c"></i></div>
+            <div class="h3-w h3-right"><i class="h3-gable"></i><i class="h3-win c"></i></div>
+            <div class="h3-roof l"></div><div class="h3-roof r"></div>
+          </div>
+          <div class="sc3-shadow"></div>
+        </div>
+      </div>
+      <div class="sc3-bar"><i></i></div>
     </div>
   </div>
 </section>
@@ -305,6 +350,6 @@
   <a class="cb-demo" href="contact.html#demo">Free demo</a>
 </nav>
 <script src="assets/js/site.js?v=2"></script>
-<script src="assets/js/works.js?v=1" defer></script>
+<script src="assets/js/works.js?v=2" defer></script>
 </body>
 </html>

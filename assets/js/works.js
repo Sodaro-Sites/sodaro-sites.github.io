@@ -88,22 +88,6 @@
   /* ---------- 01 Before / after ---------- */
   (function () {
     var ba = $(".ba"); if (!ba) return;
-    function scene(dirty) {
-      var id = dirty ? "d" : "c", s = '<svg viewBox="0 0 480 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>' +
-        '<pattern id="sd' + id + '" width="480" height="22" patternUnits="userSpaceOnUse"><rect width="480" height="22" fill="#eef2f5"/><rect y="20" width="480" height="2" fill="#cfd8df"/></pattern>' +
-        '<pattern id="pv' + id + '" width="80" height="40" patternUnits="userSpaceOnUse"><rect width="80" height="40" fill="#d3d6da"/><path d="M0 0H80M0 20H80M0 0V20M40 20V40" stroke="#b3b8bf" stroke-width="2"/></pattern>' +
-        '<filter id="gr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".018 .05" numOctaves="4" seed="7"/><feColorMatrix values="0 0 0 0 .22  0 0 0 0 .25  0 0 0 0 .12  0 0 0 2.4 -.75"/></filter></defs>' +
-        '<rect width="480" height="210" fill="url(#sd' + id + ')"/>' +
-        '<rect x="56" y="48" width="120" height="96" rx="4" fill="#a9d6f7" stroke="#fff" stroke-width="9"/><path d="M116 48V144M56 96H176" stroke="#fff" stroke-width="6"/>' +
-        '<rect x="296" y="42" width="92" height="168" rx="4" fill="#1f4fff"/><rect x="308" y="56" width="68" height="60" rx="3" fill="#3a66ff"/><circle cx="374" cy="134" r="5" fill="#ffd34d"/>' +
-        '<rect y="210" width="480" height="110" fill="url(#pv' + id + ')"/>' +
-        '<rect x="206" y="176" width="44" height="36" rx="4" fill="#b5651d"/><circle cx="228" cy="158" r="26" fill="#2e9e5b"/><circle cx="212" cy="168" r="16" fill="#37b56a"/>';
-      if (dirty) s += '<rect width="480" height="320" fill="#4a4426" opacity=".34"/><rect width="480" height="320" filter="url(#gr)"/><rect y="200" width="480" height="120" fill="#2f331a" opacity=".3"/>';
-      else s += '<g fill="#fff"><path d="M250 70l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M420 240l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M90 250l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>';
-      return s + "</svg>";
-    }
-    $(".ba-after", ba).innerHTML = scene(false);
-    $(".ba-before", ba).innerHTML = scene(true);
     var inp = $("input", ba), touched = false;
     function set(v) { ba.style.setProperty("--p", v + "%"); }
     inp.addEventListener("input", function () { touched = true; set(inp.value); });
@@ -283,4 +267,76 @@
       });
     });
   })();
+})();
+
+/* ---------- 13 Scroll-built 3D house ---------- */
+(function () {
+  "use strict";
+  var sec = document.querySelector(".sc3"); if (!sec) return;
+  var track = sec.querySelector(".sc3-track"), house = sec.querySelector(".h3d"), steps = [].slice.call(sec.querySelectorAll(".sc3-steps li"));
+  var RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches, ticking = false;
+  function seg(k, a, b) { return Math.max(0, Math.min(1, (k - a) / (b - a))); }
+  function ease(x) { return 1 - Math.pow(1 - x, 3); }
+  function set(k) {
+    house.style.setProperty("--k", k.toFixed(4)); sec.style.setProperty("--k", k.toFixed(4));
+    house.style.setProperty("--pb", ease(seg(k, 0, .14)).toFixed(3));
+    house.style.setProperty("--pw", ease(seg(k, .12, .42)).toFixed(3));
+    house.style.setProperty("--pn", ease(seg(k, .42, .58)).toFixed(3));
+    house.style.setProperty("--pr", ease(seg(k, .58, .82)).toFixed(3));
+    var at = k < .12 ? 0 : k < .42 ? 1 : k < .58 ? 2 : k < .86 ? 3 : 4;
+    steps.forEach(function (li, i) { li.classList.toggle("on", i <= at); });
+  }
+  if (RM) { set(.9); return; }
+  function update() {
+    ticking = false;
+    var r = track.getBoundingClientRect(), span = r.height - window.innerHeight;
+    set(Math.max(0, Math.min(1, -r.top / Math.max(1, span))));
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
+
+/* ---------- 12 Sound on tap (off until the visitor turns it on) ---------- */
+(function () {
+  "use strict";
+  var tog = document.querySelector(".snd-tog"); if (!tog) return;
+  var lab = tog.querySelector(".snd-lab"), pads = [].slice.call(document.querySelectorAll(".snd-pads button"));
+  var AC = window.AudioContext || window.webkitAudioContext, ctx = null, on = false;
+  if (!AC) { tog.disabled = true; lab.textContent = "Sound isn't supported here"; return; }
+  function tone(freq, start, dur, type, vol, glide) {
+    var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + start;
+    o.type = type || "sine"; o.frequency.setValueAtTime(freq, t);
+    if (glide) o.frequency.exponentialRampToValueAtTime(glide, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.18, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + dur + 0.02);
+  }
+  var S = {
+    click: function () { tone(1250, 0, 0.05, "triangle", 0.09, 700); },
+    pop: function () { tone(520, 0, 0.12, "sine", 0.2, 1400); tone(880, 0.05, 0.18, "triangle", 0.12); tone(1320, 0.1, 0.22, "sine", 0.08); },
+    chime: function () { tone(784, 0, 0.5, "sine", 0.14); tone(1175, 0.12, 0.6, "sine", 0.12); },
+    pad: function (n) { var f = [523.25, 659.25, 783.99, 1046.5][n] || 660; tone(f, 0, 0.45, "sine", 0.16); tone(f * 2, 0, 0.2, "triangle", 0.04); }
+  };
+  window.wkSound = function (name, n) { if (on && ctx && S[name]) S[name](n); };
+  tog.addEventListener("click", function () {
+    on = !on;
+    if (on && !ctx) ctx = new AC();
+    if (ctx && ctx.state === "suspended") ctx.resume();
+    tog.setAttribute("aria-pressed", on ? "true" : "false"); lab.textContent = on ? "Sound is on" : "Sound is off";
+    if (on) S.chime();
+  });
+  pads.forEach(function (b) {
+    b.addEventListener("click", function () {
+      S.pad && on && S.pad(+b.dataset.n);
+      b.classList.add("hit"); setTimeout(function () { b.classList.remove("hit"); }, 160);
+    });
+  });
+  document.addEventListener("click", function (e) {
+    if (!on) return;
+    var t = e.target.closest("button, a, input, [role=radio]"); if (!t || t === tog || t.closest(".snd-pads")) return;
+    if (t.classList.contains("mag")) S.pop();
+    else if (t.classList.contains("bk-go")) S.chime();
+    else S.click();
+  }, true);
+  document.addEventListener("input", function (e) { if (on && e.target.type === "range") { var now = Date.now(); if (!this._t || now - this._t > 70) { this._t = now; tone(900 + (+e.target.value % 400), 0, 0.03, "triangle", 0.05); } } });
 })();
