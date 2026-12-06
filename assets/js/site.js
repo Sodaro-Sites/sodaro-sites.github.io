@@ -251,3 +251,19 @@ const SODARO_CONFIG = {
   if (biz && name && !biz.value) biz.value = name;
   if (about && type && !about.value) about.value = "We're a " + type + ". ";
 })();
+
+/* ---------- Sections fade up as they scroll in ---------- */
+(function () {
+  "use strict";
+  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var els = Array.prototype.slice.call(document.querySelectorAll("main > section:not(:first-child) .wrap > :not(.wk-grid), main > section:not(:first-child) .wk"));
+  if (!els.length) return;
+  var vh = window.innerHeight;
+  els = els.filter(function (el) { return el.getBoundingClientRect().top > vh * 0.9; });
+  els.forEach(function (el) { el.classList.add("rv"); });
+  document.documentElement.classList.add("reveal-on");
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  els.forEach(function (el) { io.observe(el); });
+})();

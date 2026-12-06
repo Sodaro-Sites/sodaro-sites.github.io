@@ -325,3 +325,13 @@ table.compare-table { width: 100%; border-collapse: collapse; font-size: .97rem;
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Header fits five links: keep logo and links whole, drop the phone number until there's room */
+.brand { flex: none; }
+.nav-links a { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1140px) { .nav-phone { display: none; } .nav-links a { padding: 0 11px; } }
+
+/* Sections fade up as they scroll in */
+.reveal-on .rv { opacity: 0; translate: 0 22px; transition: opacity .7s var(--ease), translate .7s var(--ease); }
+.reveal-on .rv.in { opacity: 1; translate: 0 0; }
+@media print { .reveal-on .rv { opacity: 1; translate: none; } }
