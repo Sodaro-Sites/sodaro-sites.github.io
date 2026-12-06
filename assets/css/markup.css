@@ -7,6 +7,8 @@
 .home .site-header { background: var(--ink); border-bottom-color: rgba(255, 255, 255, .08); }
 .home .site-header.scrolled { border-bottom-color: rgba(255, 255, 255, .14); }
 .home .site-header .brand, .home .nav-phone, .home .nav-links a[aria-current="page"] { color: #fff; }
+.home .site-header .brand-mark rect { fill: #f6f6f3; }
+.home .site-header .brand-mark .bm-top { stroke: #0f1626; }
 .home .nav-links a { color: #b9c1d1; }
 .home .nav-links a:hover { color: #fff; }
 .home .menu-btn span, .home .menu-btn span::before, .home .menu-btn span::after { background: #fff; }
