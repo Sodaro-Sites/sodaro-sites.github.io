@@ -12,9 +12,9 @@ const SODARO_CONFIG = {
     corporate: "https://buy.stripe.com/cNi00kgEC8kk56W4UtbV601",       // Better Than Corporate — $899 one-time
     careLocal: "https://buy.stripe.com/dRmbJ2com8kk7f4fz7bV602",       // Sodaro Care (Local) — $49/month
     careCorporate: "https://buy.stripe.com/7sY4gAgEC8kkargfz7bV603",    // Sodaro Care (Corporate) — $99/month
-    monthlyLocal: "",       // Local Hero Monthly — $99/month ($0 down)
-    monthlyCorporate: "",   // Better Than Corporate Monthly — $175/month ($0 down)
-    reviewCare: ""          // Review Care — $49/month
+    monthlyLocal: "https://buy.stripe.com/bJe28sdsq8kkeHwfz7bV604",       // Local Hero Monthly — $99/month ($0 down)
+    monthlyCorporate: "https://buy.stripe.com/8x2cN6ageass56W3QpbV605",   // Better Than Corporate Monthly — $175/month ($0 down)
+    reviewCare: "https://buy.stripe.com/8x24gA886gQQarg4UtbV606"          // Review Care — $49/month
   },
   contact: {
     email: "sodarosites@gmail.com",
