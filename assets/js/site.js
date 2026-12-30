@@ -11,7 +11,10 @@ const SODARO_CONFIG = {
     localHero: "https://buy.stripe.com/00w14ocom0RSczo5YxbV600",       // Local Hero Pack — $499 one-time
     corporate: "https://buy.stripe.com/cNi00kgEC8kk56W4UtbV601",       // Better Than Corporate — $899 one-time
     careLocal: "https://buy.stripe.com/dRmbJ2com8kk7f4fz7bV602",       // Sodaro Care (Local) — $49/month
-    careCorporate: "https://buy.stripe.com/7sY4gAgEC8kkargfz7bV603"    // Sodaro Care (Corporate) — $99/month
+    careCorporate: "https://buy.stripe.com/7sY4gAgEC8kkargfz7bV603",    // Sodaro Care (Corporate) — $99/month
+    monthlyLocal: "",       // Local Hero Monthly — $99/month ($0 down)
+    monthlyCorporate: "",   // Better Than Corporate Monthly — $175/month ($0 down)
+    reviewCare: ""          // Review Care — $49/month
   },
   contact: {
     email: "sodarosites@gmail.com",
@@ -134,14 +137,17 @@ const SODARO_CONFIG = {
     localHero: "Local Hero Pack ($499)",
     corporate: "Better Than Corporate ($899)",
     careLocal: "Sodaro Care Local ($49/mo)",
-    careCorporate: "Sodaro Care Corporate ($99/mo)"
+    careCorporate: "Sodaro Care Corporate ($99/mo)",
+    monthlyLocal: "Local Hero Monthly ($99/mo)",
+    monthlyCorporate: "Better Than Corporate Monthly ($175/mo)",
+    reviewCare: "Review Care ($49/mo)"
   };
   var pkgSelect = form.querySelector("[name=package]");
   if (pkg && pkgMap[pkg] && pkgSelect) {
     Array.prototype.forEach.call(pkgSelect.options, function (o) {
       if (o.value === pkgMap[pkg]) pkgSelect.value = o.value;
     });
-    if (pkg === "localHero" || pkg === "corporate" || pkg === "careLocal" || pkg === "careCorporate") {
+    if (pkg === "localHero" || pkg === "corporate" || pkg === "careLocal" || pkg === "careCorporate" || pkg === "monthlyLocal" || pkg === "monthlyCorporate" || pkg === "reviewCare") {
       var pn = document.getElementById("pay-notice");
       if (pn) pn.hidden = false;
     }
